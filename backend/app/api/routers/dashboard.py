@@ -16,11 +16,14 @@ def timeseries(days: int = Query(30, le=120)):
     engine = get_engine()
     df = engine.df.copy()
     df["date"] = df["timestamp"].dt.date.astype(str)
+    df["fraud_amount"] = df["amount"].where(df["is_fraud"] == 1, 0)
+
     grp = df.groupby("date").agg(
         gmv=("amount", "sum"),
         transactions=("transaction_id", "count"),
-        fraud_amount=("amount", lambda s: s[df.loc[s.index, "is_fraud"] == 1].sum()),
+        fraud_amount=("fraud_amount", "sum"),
     ).reset_index()
+
     grp = grp.tail(days)
     return {"days": grp.to_dict(orient="records")}
 
