@@ -1,0 +1,16 @@
+{
+  "n_transactions": 115810,
+  "n_customers": 6800,
+  "fraud_rate": 0.008531214920991279,
+  "chargeback_rate": 0.018538986270615662,
+  "segments": {
+    "legit": 106547,
+    "abuser": 8275,
+    "ring": 588,
+    "opportunistic": 400
+  },
+  "date_range": [
+    "2026-01-01 00:00:07.804965",
+    "2026-04-30 23:58:07.427115"
+  ]
+}

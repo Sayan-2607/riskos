@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  /* Base surfaces - deep slate control-room dark, not pure black */
+  --bg: #0A0E13;
+  --surface: #10161D;
+  --surface-raised: #171F28;
+  --surface-hover: #1D2732;
+  --border: #263140;
+  --border-bright: #384656;
+
+  /* Text */
+  --text-primary: #E7EDF3;
+  --text-secondary: #9FB0C0;
+  --text-muted: #647589;
+
+  /* Signal colors - instrument-panel palette, deliberately not the
+     terracotta/cream or acid-green defaults */
+  --signal-safe: #43B778;      /* approve */
+  --signal-safe-dim: #1D3B2C;
+  --signal-caution: #4C8DFF;   /* monitor */
+  --signal-caution-dim: #17233F;
+  --signal-amber: #E8A33D;     /* verify */
+  --signal-amber-dim: #3B2C13;
+  --signal-danger: #E5484D;    /* review / high risk */
+  --signal-danger-dim: #3B1518;
+
+  --font-display: "Space Grotesk";
+  --font-body: "IBM Plex Sans";
+  --font-mono: "IBM Plex Mono";
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-bright: var(--border-bright);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-safe: var(--signal-safe);
+  --color-caution: var(--signal-caution);
+  --color-amber: var(--signal-amber);
+  --color-danger: var(--signal-danger);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 1200px 600px at 50% -10%, rgba(76, 141, 255, 0.06), transparent),
+    var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 4px; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+:focus-visible {
+  outline: 2px solid var(--signal-caution);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot { animation: none; }
+}

@@ -1,0 +1,16 @@
+[
+  "chargeback_amount",
+  "evidence_payment_proof",
+  "evidence_authentication",
+  "evidence_order",
+  "evidence_delivery",
+  "evidence_communication",
+  "previous_chargebacks",
+  "account_age_days",
+  "reason_credit_not_processed",
+  "reason_duplicate_charge",
+  "reason_fraud_unauthorized",
+  "reason_product_not_as_described",
+  "reason_product_not_received",
+  "reason_subscription_cancelled"
+]

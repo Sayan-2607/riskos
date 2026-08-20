@@ -1,0 +1,11 @@
+[
+  "amount",
+  "customer_transaction_count",
+  "customer_average_amount",
+  "amount_deviation",
+  "time_since_previous_transaction_hr",
+  "device_account_count",
+  "ip_account_count",
+  "transaction_velocity_24h",
+  "account_age_days"
+]
